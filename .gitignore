@@ -1,0 +1,28 @@
+# ===== Dependencies =====
+node_modules/
+**/node_modules/
+
+# ===== Environment & Secrets (JANGAN di-commit) =====
+.env
+.env.*
+!.env.example
+
+# ===== Database (data keuangan asli) =====
+*.db
+*.db-journal
+prisma/*.db
+prisma/*.db-journal
+
+# ===== Prisma generated client =====
+/src/generated/prisma
+
+# ===== Build artifacts =====
+deploy_all.zip
+frontend-crepes/.next/
+frontend-crepes/out/
+frontend-crepes/.git_disabled/
+
+# ===== Logs & misc =====
+*.log
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,27 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite" 
+  url      = env("DATABASE_URL")
+}
+
+model TransaksiHarian {
+  id          Int      @id @default(autoincrement())
+  tanggal     DateTime @default(now())
+  hari        Int      
+  bulan       Int
+  tahun       Int
+  pendapatan  Int      @default(0)
+  pengeluaran Int      @default(0)
+  
+  // --- Kolom Baru Tambahan ---
+  kategori    String?  // Untuk memilah: "Bahan Baku", "Tak Terduga", "Operasional"
+  keterangan  String?  // Untuk deskripsi manual: "Beli Milo", "Tambahan Keju"
+  linkFoto    String?  // Menyimpan URL asli gambar dari Cloudinary
+  
+  teksNota    String?  
+  createdAt   DateTime @default(now())
+}
